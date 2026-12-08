@@ -1,7 +1,12 @@
 import React from 'react'
+import '@/styles/globals.css'
 
-const layout = () => {
-  return <div>layout</div>
+const RootLayout = ({ children }: { children: React.ReactNode }) => {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  )
 }
 
-export default layout
+export default RootLayout

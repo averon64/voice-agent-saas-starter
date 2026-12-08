@@ -1,9 +1,2 @@
-import React from 'react'
-
-const business = () => {
-  return (
-    <div>business</div>
-  )
-}
-
-export default business
+// Placeholder until this module is implemented.
+export {}

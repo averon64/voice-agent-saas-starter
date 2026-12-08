@@ -1,9 +1,2 @@
-import React from 'react'
-
-const faqs = () => {
-  return (
-    <div>faqs</div>
-  )
-}
-
-export default faqs
+// Placeholder until this module is implemented.
+export {}

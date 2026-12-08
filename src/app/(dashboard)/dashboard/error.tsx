@@ -1,7 +1,9 @@
+'use client'
+
 import React from 'react'
 
-const error = () => {
+const DashboardError = () => {
   return <div>error</div>
 }
 
-export default error
+export default DashboardError

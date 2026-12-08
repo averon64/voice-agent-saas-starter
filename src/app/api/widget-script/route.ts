@@ -1,9 +1,5 @@
-import React from 'react'
+import { NextResponse } from 'next/server'
 
-const route = () => {
-  return (
-    <div>route</div>
-  )
+export function GET() {
+  return NextResponse.json({ error: 'Not implemented' }, { status: 501 })
 }
-
-export default route

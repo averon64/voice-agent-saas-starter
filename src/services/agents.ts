@@ -1,9 +1,2 @@
-import React from 'react'
-
-const agents = () => {
-  return (
-    <div>agents</div>
-  )
-}
-
-export default agents
+// Placeholder until this module is implemented.
+export {}

@@ -1,9 +1,2 @@
-import React from 'react'
-
-const client = () => {
-  return (
-    <div>client</div>
-  )
-}
-
-export default client
+// Placeholder until this module is implemented.
+export {}

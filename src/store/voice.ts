@@ -1,9 +1,2 @@
-import React from 'react'
-
-const voice = () => {
-  return (
-    <div>voice</div>
-  )
-}
-
-export default voice
+// Placeholder until this module is implemented.
+export {}

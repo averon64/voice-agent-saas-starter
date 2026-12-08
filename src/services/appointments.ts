@@ -1,9 +1,2 @@
-import React from 'react'
-
-const appointments = () => {
-  return (
-    <div>appointments</div>
-  )
-}
-
-export default appointments
+// Placeholder until this module is implemented.
+export {}

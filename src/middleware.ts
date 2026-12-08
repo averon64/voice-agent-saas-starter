@@ -1,9 +1,6 @@
-import React from 'react'
+import { NextResponse } from 'next/server'
 
-const middleware = () => {
-  return (
-    <div>middleware</div>
-  )
+// Placeholder: lets every request through until auth/session handling is added.
+export function middleware() {
+  return NextResponse.next()
 }
-
-export default middleware
