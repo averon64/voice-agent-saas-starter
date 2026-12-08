@@ -53,8 +53,20 @@ Kindly follow the following Instructions to run the project in your system and i
   URL: https://nodejs.org/en/download
 ```
 
+#### Set up Supabase
+
+1. Create a project at [supabase.com](https://supabase.com)
+2. Copy `.env.example` to `.env.local` and fill in these values from your project's API settings:
+   - `NEXT_PUBLIC_SUPABASE_URL`: the project URL
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`: the anon (or publishable) key
+   - `SUPABASE_SERVICE_ROLE_KEY`: the service role (or secret) key. Keep it private; it bypasses all access rules.
+3. In the Supabase dashboard, open the SQL Editor, paste in the contents of `supabase/schema.sql` and run it
+4. Optional: under Authentication > URL Configuration, add `http://localhost:3000/**` to the redirect URLs, so the confirmation email signs new users straight in. Without it, users confirm their email and then log in themselves.
+
+The OpenAI key in `.env.local` is only needed for the voice agent.
+
 #### Run the project
 
 1. Install the dependencies: `npm install`
-2. Copy `.env.example` to `.env.local` and fill in your Supabase and OpenAI keys
-3. Start the dev server with `npm run dev` and open http://localhost:3000
+2. Start the dev server with `npm run dev`
+3. Open http://localhost:3000/signup to create your account, then confirm it from the email Supabase sends

@@ -1,12 +1,17 @@
-import React from 'react'
+import type { Metadata } from 'next'
+import type { ReactNode } from 'react'
+import { APP_NAME } from '@/constants'
 import '@/styles/globals.css'
 
-const RootLayout = ({ children }: { children: React.ReactNode }) => {
+export const metadata: Metadata = {
+  title: { default: APP_NAME, template: `%s · ${APP_NAME}` },
+  description: 'AI voice agents for receptionists, car repair shops, restaurants and healthcare.',
+}
+
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body>{children}</body>
     </html>
   )
 }
-
-export default RootLayout
