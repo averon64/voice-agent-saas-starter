@@ -6,6 +6,7 @@ import {
   Bot,
   CalendarDays,
   ClipboardList,
+  Code,
   LayoutDashboard,
   MessageCircleQuestion,
   MessagesSquare,
@@ -20,6 +21,7 @@ const NAV_ITEMS = [
   { href: '/dashboard/conversations', label: 'Conversations', icon: MessagesSquare },
   { href: '/dashboard/services', label: 'Services', icon: ClipboardList },
   { href: '/dashboard/faqs', label: 'FAQs', icon: MessageCircleQuestion },
+  { href: '/dashboard/widget', label: 'Widget', icon: Code },
   { href: '/dashboard/settings', label: 'Settings', icon: Settings },
 ]
 

@@ -11,10 +11,11 @@ type TranscriptPanelProps = {
   agentName: string
   /** Keep the newest line in view as the transcript grows. */
   follow?: boolean
+  className?: string
 }
 
 /** Chat-style transcript of a call: the caller on the right, the agent on the left. */
-export default function TranscriptPanel({ entries, agentName, follow = false }: TranscriptPanelProps) {
+export default function TranscriptPanel({ entries, agentName, follow = false, className }: TranscriptPanelProps) {
   const container = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -24,7 +25,12 @@ export default function TranscriptPanel({ entries, agentName, follow = false }: 
   const visible = entries.filter((entry) => entry.text || entry.done === false)
 
   return (
-    <div ref={container} role="log" aria-live="polite" className="max-h-80 space-y-3 overflow-y-auto pr-1">
+    <div
+      ref={container}
+      role="log"
+      aria-live="polite"
+      className={cn('max-h-80 space-y-3 overflow-y-auto pr-1', className)}
+    >
       {visible.map((entry, index) => (
         <div key={entry.id ?? index} className={cn('flex', entry.role === 'user' ? 'justify-end' : 'justify-start')}>
           <div

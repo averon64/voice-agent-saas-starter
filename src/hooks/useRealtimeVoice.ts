@@ -11,6 +11,7 @@ import {
   type RealtimeEvent,
   type TranscriptEntry,
 } from '@/lib/realtime-events'
+import type { RealtimeSessionRequest } from '@/validations'
 
 export type CallStatus = 'idle' | 'connecting' | 'active' | 'ended' | 'error'
 
@@ -101,9 +102,11 @@ async function runToolCall(dc: RTCDataChannel, conversationId: string, event: Re
 /**
  * A voice call with an agent over WebRTC, directly between the browser and the OpenAI Realtime
  * API. The server only hands out a short-lived client secret, runs the agent's functions and
- * stores the transcript.
+ * stores the transcript. `request` is { agentId } for a dashboard test call, or
+ * { businessId, token } for the website widget.
  */
-export function useRealtimeVoice(agentId: string) {
+export function useRealtimeVoice(request: RealtimeSessionRequest) {
+  const requestBody = JSON.stringify(request)
   const [state, dispatch] = useReducer(reducer, initialState)
   const connection = useRef<Connection | null>(null)
   // Bumped on every start and stop, so a call that is still connecting knows it was cancelled.
@@ -145,7 +148,11 @@ export function useRealtimeVoice(agentId: string) {
 
     let session: Session
     try {
-      const response = await postJson('/api/realtime/session', { agentId })
+      const response = await fetch('/api/realtime/session', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: requestBody,
+      })
       const body = await response.json().catch(() => ({}))
       if (!response.ok) throw new Error(body.error ?? "Couldn't start the call.")
       session = body
@@ -236,7 +243,7 @@ export function useRealtimeVoice(agentId: string) {
     } catch (error) {
       fail(messageOf(error, "Couldn't connect the call."))
     }
-  }, [agentId, hangUp, stop])
+  }, [requestBody, hangUp, stop])
 
   const toggleMute = useCallback(() => {
     const current = connection.current

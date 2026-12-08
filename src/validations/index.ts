@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { APPOINTMENT_STATUS_VALUES, INDUSTRY_VALUES, LANGUAGE_VALUES, VOICE_VALUES } from '@/constants'
+import { parseDomainList } from '@/lib/domains'
 import { isHttpUrl, isValidTimeZone } from '@/lib/utils'
 
 const maxLength = (max: number) => `Use ${max} characters or fewer`
@@ -133,7 +134,31 @@ export const transcriptSchema = z
 
 export type Transcript = z.infer<typeof transcriptSchema>
 
-export const realtimeSessionRequestSchema = z.object({ agentId: z.uuid() })
+/** A test call from the dashboard (agentId), or a call from the website widget (businessId plus its signed token). */
+export const realtimeSessionRequestSchema = z.union([
+  z.object({ agentId: z.uuid() }),
+  z.object({ businessId: z.uuid(), token: z.string().max(200) }),
+])
+
+export type RealtimeSessionRequest = z.infer<typeof realtimeSessionRequestSchema>
+
+// ─── Website widget ──────────────────────────────────────────────────────────
+
+export const widgetSchema = z.object({
+  is_active: z.boolean(),
+  agent_id: z.uuid('Choose the agent that answers calls'),
+  launcher_text: z.string().trim().min(1, 'Enter the button text').max(40, maxLength(40)),
+  primary_color: z.string().regex(/^#[0-9a-fA-F]{6}$/, 'Use a color like #22c55e'),
+  position: z.enum(['bottom-right', 'bottom-left']),
+  /** One domain per line; converted to widgets.allowed_domains when saved. */
+  allowed_domains: z
+    .string()
+    .max(2000)
+    .refine((text) => parseDomainList(text).invalid.length === 0, 'Use domain names like shop.com or *.shop.com, one per line')
+    .refine((text) => parseDomainList(text).domains.length <= 20, 'List at most 20 domains'),
+})
+
+export type WidgetInput = z.infer<typeof widgetSchema>
 
 export const toolCallRequestSchema = z.object({
   conversationId: z.uuid(),
