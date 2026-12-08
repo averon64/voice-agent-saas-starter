@@ -70,3 +70,11 @@ The OpenAI key in `.env.local` is only needed for the voice agent.
 1. Install the dependencies: `npm install`
 2. Start the dev server with `npm run dev`
 3. Open http://localhost:3000/signup to create your account, then confirm it from the email Supabase sends
+
+#### Try the voice agent
+
+1. Add your OpenAI API key to `.env.local` as `OPENAI_API_KEY`. Calls use the `gpt-realtime` model unless you set `OPENAI_REALTIME_MODEL`.
+2. In the dashboard, create an agent, open it and press **Start call**. Allow microphone access when the browser asks.
+3. After the call, its transcript is under **Conversations**, and anything the agent booked is under **Appointments**.
+
+Test calls hang up automatically after 10 minutes.

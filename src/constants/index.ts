@@ -18,8 +18,8 @@ export const INDUSTRY_OPTIONS = INDUSTRY_VALUES.map((value) => ({ value, label: 
 export const isIndustry = (value: unknown): value is Industry => INDUSTRY_VALUES.includes(value as Industry)
 
 // ─── Agents ──────────────────────────────────────────────────────────────────
-// Voices offered by the OpenAI Realtime API.
-export const VOICE_VALUES = ['alloy', 'ash', 'ballad', 'coral', 'echo', 'sage', 'shimmer', 'verse'] as const
+// Voices offered by the OpenAI Realtime API. Marin and Cedar need a gpt-realtime model.
+export const VOICE_VALUES = ['alloy', 'ash', 'ballad', 'coral', 'echo', 'sage', 'shimmer', 'verse', 'marin', 'cedar'] as const
 
 export type Voice = (typeof VOICE_VALUES)[number]
 
@@ -63,6 +63,32 @@ export const AGENT_INSTRUCTION_TEMPLATES: Record<Industry, string> = {
 
 export const defaultGreeting = (businessName: string) =>
   `Hi, thanks for calling ${businessName}! How can I help you today?`
+
+// ─── Calls ───────────────────────────────────────────────────────────────────
+/** Calls hang up automatically after this long, to cap OpenAI usage. */
+export const MAX_CALL_SECONDS = 10 * 60
+
+/** Length of an appointment booked without a matching service. */
+export const DEFAULT_APPOINTMENT_MINUTES = 30
+
+// Keep in sync with the appointments.status check constraint in supabase/schema.sql.
+export const APPOINTMENT_STATUS_VALUES = ['pending', 'confirmed', 'cancelled', 'completed', 'no_show'] as const
+
+export type AppointmentStatus = (typeof APPOINTMENT_STATUS_VALUES)[number]
+
+export const APPOINTMENT_STATUS_LABELS: Record<AppointmentStatus, string> = {
+  pending: 'Pending',
+  confirmed: 'Confirmed',
+  cancelled: 'Cancelled',
+  completed: 'Completed',
+  no_show: 'No-show',
+}
+
+export const CONVERSATION_STATUS_LABELS: Record<string, string> = {
+  active: 'In progress',
+  completed: 'Completed',
+  failed: 'Failed',
+}
 
 // ─── Opening hours ───────────────────────────────────────────────────────────
 export const DAY_VALUES = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const
