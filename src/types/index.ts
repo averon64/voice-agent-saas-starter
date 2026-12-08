@@ -15,8 +15,13 @@ export type Conversation = Tables<'conversations'>
 export type Appointment = Tables<'appointments'>
 export type Widget = Tables<'widgets'>
 
-/** What an auth server action returns when it doesn't redirect. */
+/**
+ * What a server action returns. Actions return `redirectTo` rather than calling redirect(), and the
+ * calling component navigates: in testing, redirect() from an action that also called
+ * revalidatePath sometimes left the navigation hanging.
+ */
 export type ActionResult = {
   error?: string
   message?: string
+  redirectTo?: string
 }

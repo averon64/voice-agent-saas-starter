@@ -1,7 +1,6 @@
-import React from 'react'
+import { cn } from '@/lib/utils'
 
-const Skeleton = () => {
-  return <div>Skeleton</div>
+/** Shimmering placeholder block shown while content loads. */
+export default function Skeleton({ className }: { className?: string }) {
+  return <div aria-hidden className={cn('shimmer-bg rounded-lg', className)} />
 }
-
-export default Skeleton

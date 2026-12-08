@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useTransition } from 'react'
+import { useRouter } from 'next/navigation'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { login } from '@/app/(auth)/actions'
@@ -10,6 +11,7 @@ import Input from '@/components/ui/Input'
 import { loginSchema, type LoginInput } from '@/validations'
 
 export default function LoginForm({ next }: { next?: string }) {
+  const router = useRouter()
   const [serverError, setServerError] = useState<string>()
   const [pending, startTransition] = useTransition()
   const {
@@ -22,7 +24,8 @@ export default function LoginForm({ next }: { next?: string }) {
     setServerError(undefined)
     startTransition(async () => {
       const result = await login(values, next)
-      if (result?.error) setServerError(result.error)
+      if (result.error) setServerError(result.error)
+      else if (result.redirectTo) startTransition(() => router.replace(result.redirectTo!))
     })
   })
 

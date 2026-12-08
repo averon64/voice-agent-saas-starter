@@ -20,7 +20,7 @@ export async function login(input: LoginInput, next?: string): Promise<ActionRes
   if (error) return { error: errorMessage(error) }
 
   revalidatePath('/', 'layout')
-  redirect(safeRedirectPath(next))
+  return { redirectTo: safeRedirectPath(next) }
 }
 
 export async function signup(input: SignupInput): Promise<ActionResult> {
@@ -47,7 +47,7 @@ export async function signup(input: SignupInput): Promise<ActionResult> {
   }
 
   revalidatePath('/', 'layout')
-  redirect('/dashboard')
+  return { redirectTo: '/dashboard' }
 }
 
 export async function signOut() {

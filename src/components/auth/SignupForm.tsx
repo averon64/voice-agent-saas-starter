@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useTransition } from 'react'
+import { useRouter } from 'next/navigation'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { signup } from '@/app/(auth)/actions'
@@ -13,6 +14,7 @@ import type { ActionResult } from '@/types'
 import { signupSchema, type SignupInput } from '@/validations'
 
 export default function SignupForm() {
+  const router = useRouter()
   const [result, setResult] = useState<ActionResult>()
   const [pending, startTransition] = useTransition()
   const {
@@ -27,7 +29,10 @@ export default function SignupForm() {
   const onSubmit = handleSubmit((values) => {
     setResult(undefined)
     startTransition(async () => {
-      setResult(await signup(values))
+      const outcome = await signup(values)
+      setResult(outcome)
+      // Signed in straight away when email confirmation is off.
+      if (outcome.redirectTo) startTransition(() => router.replace(outcome.redirectTo!))
     })
   })
 
