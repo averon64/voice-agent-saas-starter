@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { INDUSTRY_VALUES, LANGUAGE_VALUES, VOICE_VALUES } from '@/constants'
+import { APPOINTMENT_STATUS_VALUES, INDUSTRY_VALUES, LANGUAGE_VALUES, VOICE_VALUES } from '@/constants'
 import { isHttpUrl, isValidTimeZone } from '@/lib/utils'
 
 const maxLength = (max: number) => `Use ${max} characters or fewer`
@@ -123,3 +123,28 @@ export const faqSchema = z.object({
 })
 
 export type FaqInput = z.infer<typeof faqSchema>
+
+// ─── Calls ───────────────────────────────────────────────────────────────────
+
+/** A saved call transcript: conversations.transcript. */
+export const transcriptSchema = z
+  .array(z.object({ role: z.enum(['user', 'assistant']), text: z.string().max(4000) }))
+  .max(500)
+
+export type Transcript = z.infer<typeof transcriptSchema>
+
+export const realtimeSessionRequestSchema = z.object({ agentId: z.uuid() })
+
+export const toolCallRequestSchema = z.object({
+  conversationId: z.uuid(),
+  name: z.string().max(64),
+  arguments: z.string().max(10_000),
+})
+
+export const saveConversationSchema = z.object({
+  conversationId: z.uuid(),
+  transcript: transcriptSchema,
+  status: z.enum(['completed', 'failed']),
+})
+
+export const appointmentStatusSchema = z.enum(APPOINTMENT_STATUS_VALUES)

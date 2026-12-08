@@ -2,12 +2,22 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Bot, ClipboardList, LayoutDashboard, MessageCircleQuestion, Settings } from 'lucide-react'
+import {
+  Bot,
+  CalendarDays,
+  ClipboardList,
+  LayoutDashboard,
+  MessageCircleQuestion,
+  MessagesSquare,
+  Settings,
+} from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 const NAV_ITEMS = [
   { href: '/dashboard', label: 'Overview', icon: LayoutDashboard },
   { href: '/dashboard/agents', label: 'Agents', icon: Bot },
+  { href: '/dashboard/appointments', label: 'Appointments', icon: CalendarDays },
+  { href: '/dashboard/conversations', label: 'Conversations', icon: MessagesSquare },
   { href: '/dashboard/services', label: 'Services', icon: ClipboardList },
   { href: '/dashboard/faqs', label: 'FAQs', icon: MessageCircleQuestion },
   { href: '/dashboard/settings', label: 'Settings', icon: Settings },
