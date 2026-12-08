@@ -206,6 +206,26 @@ create trigger on_auth_user_created
   after insert on auth.users
   for each row execute function public.handle_new_user();
 
+-- Accounts created before this file was run missed the trigger above: give them their profile and
+-- business now, from the same signup details. Users who already have them are left alone.
+insert into public.profiles (id, full_name)
+select u.id, left(nullif(btrim(u.raw_user_meta_data ->> 'full_name'), ''), 100)
+from auth.users u
+where not exists (select 1 from public.profiles p where p.id = u.id);
+
+insert into public.businesses (owner_id, name, industry)
+select
+  u.id,
+  left(btrim(u.raw_user_meta_data ->> 'business_name'), 120),
+  case
+    when u.raw_user_meta_data ->> 'industry' in ('receptionist', 'auto_repair', 'restaurant', 'healthcare')
+      then u.raw_user_meta_data ->> 'industry'
+    else 'receptionist'
+  end
+from auth.users u
+where nullif(btrim(u.raw_user_meta_data ->> 'business_name'), '') is not null
+  and not exists (select 1 from public.businesses b where b.owner_id = u.id);
+
 
 -- ─── Privileges ──────────────────────────────────────────────────────────────
 -- Signed-in users get table privileges (Row Level Security below narrows them
@@ -274,3 +294,7 @@ begin
   end loop;
 end;
 $$;
+
+
+-- Tell the Supabase API to pick up the new tables straight away.
+notify pgrst, 'reload schema';
