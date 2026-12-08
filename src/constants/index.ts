@@ -68,6 +68,15 @@ export const defaultGreeting = (businessName: string) =>
 /** Calls hang up automatically after this long, to cap OpenAI usage. */
 export const MAX_CALL_SECONDS = 10 * 60
 
+/** Most calls a business's website widget can start in an hour, to cap OpenAI costs. */
+export const WIDGET_CALLS_PER_HOUR = 30
+
+// Keep in sync with the widgets.position check constraint in supabase/schema.sql.
+export const WIDGET_POSITION_OPTIONS = [
+  { value: 'bottom-right', label: 'Bottom right' },
+  { value: 'bottom-left', label: 'Bottom left' },
+] as const
+
 /** Length of an appointment booked without a matching service. */
 export const DEFAULT_APPOINTMENT_MINUTES = 30
 

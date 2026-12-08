@@ -6,6 +6,7 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  // Every route except static assets, the public widget script and API routes (which check auth themselves).
-  matcher: ['/((?!_next/static|_next/image|favicon.ico|widget\\.js|api/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)'],
+  // Every route except static assets, API routes (which check auth themselves) and the public
+  // website widget (its script and its call window), which never need a session.
+  matcher: ['/((?!_next/static|_next/image|favicon.ico|widget\\.js|api/|embed/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)'],
 }

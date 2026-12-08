@@ -14,7 +14,7 @@ type VoiceWidgetProps = {
 
 /** A test call with an agent, from the dashboard: call controls and a live transcript. */
 export default function VoiceWidget({ agentId, agentName }: VoiceWidgetProps) {
-  const call = useRealtimeVoice(agentId)
+  const call = useRealtimeVoice({ agentId })
   const live = call.status === 'connecting' || call.status === 'active'
 
   const orb: OrbState =

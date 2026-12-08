@@ -78,3 +78,11 @@ The OpenAI key in `.env.local` is only needed for the voice agent.
 3. After the call, its transcript is under **Conversations**, and anything the agent booked is under **Appointments**.
 
 Test calls hang up automatically after 10 minutes.
+
+#### Add the widget to a website
+
+1. In the dashboard, open **Widget**, choose the agent that answers, list the websites allowed to show it, and save.
+2. Press **Open preview** to try it, then copy the embed code into your site.
+3. In production, set `NEXT_PUBLIC_APP_URL` to the app's public `https://` address. The embed code uses it, and browsers only allow microphone access on secure pages.
+
+Each business's widget can start up to 30 calls an hour, to keep OpenAI costs in check.

@@ -11,6 +11,10 @@ export function getOwnedBusiness(supabase: TypedSupabaseClient, ownerId: string)
     .maybeSingle()
 }
 
+export function getBusiness(supabase: TypedSupabaseClient, id: string) {
+  return supabase.from('businesses').select('*').eq('id', id).maybeSingle()
+}
+
 export function insertBusiness(supabase: TypedSupabaseClient, values: TablesInsert<'businesses'>) {
   return supabase.from('businesses').insert(values).select('id').single()
 }
